@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_gantt/flutter_gantt.dart';
 import 'package:flutter_gantt/src/widgets/controller_extension.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// First visible day of every chart in these tests.
 final DateTime start = DateTime.utc(2026, 1, 5);

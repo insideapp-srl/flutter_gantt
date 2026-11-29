@@ -1,14 +1,17 @@
 import 'dart:async';
 
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../flutter_gantt.dart';
 import '../utils/datetime.dart';
 
 /// Callback type for activity dates changes.
-typedef GanttActivityOnChangedEvent =
-    void Function(GanttActivity activity, DateTime? start, DateTime? end);
+typedef GanttActivityOnChangedEvent = void Function(
+  GanttActivity activity,
+  DateTime? start,
+  DateTime? end,
+);
 
 /// Controls the state and behavior of a [Gantt] widget.
 ///
@@ -261,14 +264,12 @@ class GanttController extends ChangeNotifier {
   /// If no [startDate] is provided, defaults to 30 days before today.
   GanttController({
     DateTime? startDate,
-    int? daysViews,
-    Duration dragStartDelay = kLongPressTimeout,
+    this._daysViews,
+    this._dragStartDelay = kLongPressTimeout,
     GanttTheme? theme,
   }) : _startDate =
            (startDate?.toDate ??
            DateTime.now().toDate.subtract(Duration(days: 30))),
-       _daysViews = daysViews,
-       _dragStartDelay = dragStartDelay,
        _theme = theme ?? GanttTheme();
 
   /// Adds a listener for activity dates changes.

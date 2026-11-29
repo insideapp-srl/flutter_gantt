@@ -1,7 +1,10 @@
 import 'dart:ui';
-import 'package:flutter/material.dart';
+
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter_gantt/flutter_gantt.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_localizations/flutter_localizations.dart'
+    show GlobalWidgetsLocalizations;
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -14,44 +17,44 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => MaterialApp(
-        title: 'Flutter Gantt Demo',
-        scrollBehavior: AppCustomScrollBehavior(),
-        themeMode: ThemeMode.dark,
-        darkTheme: ThemeData(
-          colorScheme: ColorScheme.fromSeed(
-            seedColor: Colors.tealAccent,
-            brightness: Brightness.dark,
-          ),
-        ),
-        theme: ThemeData(
-          colorScheme: ColorScheme.fromSeed(
-            seedColor: Colors.tealAccent,
-            brightness: Brightness.light,
-          ),
-        ),
-        localizationsDelegates: [
-          GlobalMaterialLocalizations.delegate,
-          GlobalWidgetsLocalizations.delegate,
-          GlobalCupertinoLocalizations.delegate,
-        ],
-        supportedLocales: [
-          Locale('en'), // English
-          Locale('it'), // Italian
-        ],
-        locale: Locale('en'),
-        home: const MyHomePage(title: 'Flutter Gantt'),
-      );
+    title: 'Flutter Gantt Demo',
+    scrollBehavior: AppCustomScrollBehavior(),
+    themeMode: ThemeMode.dark,
+    darkTheme: ThemeData(
+      colorScheme: ColorScheme.fromSeed(
+        seedColor: Colors.tealAccent,
+        brightness: Brightness.dark,
+      ),
+    ),
+    theme: ThemeData(
+      colorScheme: ColorScheme.fromSeed(
+        seedColor: Colors.tealAccent,
+        brightness: Brightness.light,
+      ),
+    ),
+    localizationsDelegates: [
+      GlobalMaterialLocalizations.delegate,
+      GlobalWidgetsLocalizations.delegate,
+      GlobalCupertinoLocalizations.delegate,
+    ],
+    supportedLocales: [
+      Locale('en'), // English
+      Locale('it'), // Italian
+    ],
+    locale: Locale('en'),
+    home: const MyHomePage(title: 'Flutter Gantt'),
+  );
 }
 
 /// Enable scrolling with various input devices
 class AppCustomScrollBehavior extends MaterialScrollBehavior {
   @override
   Set<PointerDeviceKind> get dragDevices => {
-        PointerDeviceKind.touch,
-        PointerDeviceKind.mouse,
-        PointerDeviceKind.trackpad,
-        PointerDeviceKind.unknown,
-      };
+    PointerDeviceKind.touch,
+    PointerDeviceKind.mouse,
+    PointerDeviceKind.trackpad,
+    PointerDeviceKind.unknown,
+  };
 }
 
 /// Home page widget
@@ -232,8 +235,7 @@ class _MyHomePageState extends State<MyHomePage> {
         key: 'task6',
         start: now.subtract(const Duration(days: 10)),
         end: monthLater,
-        title:
-            'Ongoing Project  [Long task] Lorem ipsum dolor sit amet consectetur adipiscing elit quisque faucibus ex sapien vitae pellentesque sem placerat in id cursus mi pretium tellus duis convallis tempus leo eu aenean sed diam.',
+        title: 'Ongoing Project  [Long task] Lorem ipsum dolor sit amet consectetur adipiscing elit quisque faucibus ex sapien vitae pellentesque sem placerat in id cursus mi pretium tellus duis convallis tempus leo eu aenean sed diam.',
         tooltip: 'Spanning multiple weeks',
         color: const Color(0xFF4FC3F7), // Sky blue
         // Past the visible range: the track continues beyond the grid edge
@@ -264,96 +266,93 @@ class _MyHomePageState extends State<MyHomePage> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-        appBar: AppBar(
-          backgroundColor: Theme.of(context).colorScheme.inversePrimary,
-          title: Text(widget.title),
-        ),
-        body: Column(
-          children: [
-            GanttRangeSelector(controller: controller),
-            Expanded(
-              child: Gantt(
-                theme: GanttTheme.of(context),
-                //monthToText: (context, date) => 'Month: ${date.month}', //this function overrides the default month-to-text
-                controller: controller,
-                activitiesAsync: (startDate, endDate, activity) async =>
-                    _activities,
-                showIsoWeek: true,
-                // Optional: resizable activities list that keeps the titles
-                // readable on narrow layouts. Persist the width from
-                // onChanged and restore it through width.
-                activitiesListWidth: GanttActivitiesListWidth(
-                  minWidth: 220,
-                  onChanged: (width) =>
-                      debugPrint('Activities list width: $width'),
-                ),
-                // Optional: below this list width, rows with more actions
-                // show them in a single "more" menu
-                collapseActionsBelowWidth: 260,
-                holidaysAsync: (startDate, endDate, holidays) async {
-                  final currentYear = DateTime.now().year;
-                  return <GantDateHoliday>[
-                    GantDateHoliday(
-                      date: DateTime(currentYear, 1, 1),
-                      holiday: 'New Year\'s Day',
-                    ),
-                    GantDateHoliday(
-                      date: DateTime(currentYear, 3, 8),
-                      holiday: 'International Women\'s Day',
-                    ),
-                    GantDateHoliday(
-                      date: DateTime(currentYear, 5, 1),
-                      holiday: 'International Workers\' Day',
-                    ),
-                    GantDateHoliday(
-                      date: DateTime(currentYear, 6, 5),
-                      holiday: 'World Environment Day',
-                    ),
-                    GantDateHoliday(
-                      date: DateTime(currentYear, 10, 1),
-                      holiday: 'International Day of Older Persons',
-                    ),
-                    GantDateHoliday(
-                      date: DateTime(currentYear, 10, 24),
-                      holiday: 'United Nations Day',
-                    ),
-                    GantDateHoliday(
-                      date: DateTime(currentYear, 11, 11),
-                      holiday: 'Remembrance Day / Armistice Day',
-                    ),
-                    GantDateHoliday(
-                      date: DateTime(currentYear, 12, 25),
-                      holiday: 'Christmas Day',
-                    ),
-                    GantDateHoliday(
-                      date: DateTime(currentYear, 12, 31),
-                      holiday: 'New Year\'s Eve',
-                    ),
-                  ];
-                },
-                activitiesListFlex: 1,
-                gridAreaFlex: 4,
-                onActivityChanged: (activity, start, end) {
-                  if (start != null && end != null) {
-                    debugPrint('$activity was moved (Event on widget)');
-                  } else if (start != null) {
-                    debugPrint(
-                      '$activity start was moved (Event on widget)',
-                    );
-                  } else if (end != null) {
-                    debugPrint('$activity end was moved (Event on widget)');
-                  }
-                  if (start != null) {
-                    _activities.getFromKey(activity.key)!.start = start;
-                  }
-                  if (end != null) {
-                    _activities.getFromKey(activity.key)!.end = end;
-                  }
-                  controller.update();
-                },
-              ),
+    appBar: AppBar(
+      backgroundColor: Theme.of(context).colorScheme.inversePrimary,
+      title: Text(widget.title),
+    ),
+    body: Column(
+      children: [
+        GanttRangeSelector(controller: controller),
+        Expanded(
+          child: Gantt(
+            theme: GanttTheme.of(context),
+            //monthToText: (context, date) => 'Month: ${date.month}', //this function overrides the default month-to-text
+            controller: controller,
+            activitiesAsync: (startDate, endDate, activity) async =>
+                _activities,
+            showIsoWeek: true,
+            // Optional: resizable activities list that keeps the titles
+            // readable on narrow layouts. Persist the width from
+            // onChanged and restore it through width.
+            activitiesListWidth: GanttActivitiesListWidth(
+              minWidth: 220,
+              onChanged: (width) => debugPrint('Activities list width: $width'),
             ),
-          ],
+            // Optional: below this list width, rows with more actions
+            // show them in a single "more" menu
+            collapseActionsBelowWidth: 260,
+            holidaysAsync: (startDate, endDate, holidays) async {
+              final currentYear = DateTime.now().year;
+              return <GantDateHoliday>[
+                GantDateHoliday(
+                  date: DateTime(currentYear, 1, 1),
+                  holiday: 'New Year\'s Day',
+                ),
+                GantDateHoliday(
+                  date: DateTime(currentYear, 3, 8),
+                  holiday: 'International Women\'s Day',
+                ),
+                GantDateHoliday(
+                  date: DateTime(currentYear, 5, 1),
+                  holiday: 'International Workers\' Day',
+                ),
+                GantDateHoliday(
+                  date: DateTime(currentYear, 6, 5),
+                  holiday: 'World Environment Day',
+                ),
+                GantDateHoliday(
+                  date: DateTime(currentYear, 10, 1),
+                  holiday: 'International Day of Older Persons',
+                ),
+                GantDateHoliday(
+                  date: DateTime(currentYear, 10, 24),
+                  holiday: 'United Nations Day',
+                ),
+                GantDateHoliday(
+                  date: DateTime(currentYear, 11, 11),
+                  holiday: 'Remembrance Day / Armistice Day',
+                ),
+                GantDateHoliday(
+                  date: DateTime(currentYear, 12, 25),
+                  holiday: 'Christmas Day',
+                ),
+                GantDateHoliday(
+                  date: DateTime(currentYear, 12, 31),
+                  holiday: 'New Year\'s Eve',
+                ),
+              ];
+            },
+            activitiesListFlex: 1,
+            gridAreaFlex: 4,
+            onActivityChanged: (activity, start, end) {
+              if (start != null && end != null) {
+                debugPrint('$activity was moved (Event on widget)');
+              } else if (start != null) {
+                debugPrint('$activity start was moved (Event on widget)');
+              } else if (end != null) {
+                debugPrint('$activity end was moved (Event on widget)');
+              }
+              if (start != null) {
+                _activities.getFromKey(activity.key)!.start = start;
+              }
+              if (end != null) {
+                _activities.getFromKey(activity.key)!.end = end;
+              }
+              controller.update();
+            },
+          ),
         ),
-      );
+      ],
+    ),
+  );
 }

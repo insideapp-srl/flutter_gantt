@@ -1,3 +1,13 @@
+## [1.5.0] - 2026-11-29
+
+@rickypid
+
+- **Breaking:** migrate from `package:flutter/material.dart` (deprecated since Flutter 3.47) to the `material_ui` package (`^1.11.1`), and raise the minimum SDK to Dart `^3.13.0` / Flutter `>=3.47.0`, the versions required by `material_ui`.
+- Update dependencies to their latest compatible versions; the example now also depends on `material_ui` and `cupertino_ui`.
+- Apply `dart fix` for the new language version: `GanttController` now initializes its private fields through private named parameters (`this._daysViews`, `this._dragStartDelay`); the public parameter names `daysViews` and `dragStartDelay` are unchanged. Sources are reformatted with the Dart 3.13 formatter style.
+- Add the "Powered by InsideApp" footer to the README.
+- CI: the minimum Flutter version in the test matrix is now 3.47.0.
+
 ## [1.4.0] - 2026-10-24
 
 @rickypid

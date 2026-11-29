@@ -1,6 +1,6 @@
 // controller_extension.dart
-import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../flutter_gantt.dart';
 import '../utils/datetime.dart';
@@ -119,9 +119,8 @@ extension GanttCtrlInternal on GanttController {
   /// Calculates visible days for the activity.
   int getCellDays(GanttActivity activity) {
     final clampedStart = clampToGanttRange(activity.start);
-    final clampedEnd = clampToGanttRange(
-      activity.end,
-    ).add(const Duration(days: 1));
+    final clampedEnd = clampToGanttRange(activity.end)
+        .add(const Duration(days: 1));
     return clampedEnd.diffInDays(clampedStart);
   }
 
