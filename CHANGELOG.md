@@ -1,3 +1,10 @@
+## [1.5.1] - 2026-11-29
+
+@rickypid
+
+- README: the License section now matches the actual BSD 3-Clause license (it said MIT).
+- README: fixed the garbled emojis in the Features list.
+
 ## [1.5.0] - 2026-11-29
 
 @rickypid
