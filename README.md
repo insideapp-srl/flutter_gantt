@@ -25,16 +25,16 @@ A production-ready, fully customizable Gantt chart widget for Flutter applicatio
 
 Add to your `pubspec.yaml`:
 
-`yaml
+```yaml
 dependencies:
   flutter_gantt: <latest-version>
-`
+```
 
 Then run:
 
-`bash
+```bash
 flutter pub get
-`
+```
 
 ---
 
@@ -192,3 +192,9 @@ MIT – See [LICENSE](LICENSE) for details.
 - Added limitations when dragging
 - Improving documentation
 - Improving mobile usability
+
+---
+
+<p align="center">
+  Powered by <a href="https://www.insideapp.it"><b>InsideApp</b></a>
+</p>
