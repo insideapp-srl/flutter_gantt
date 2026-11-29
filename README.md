@@ -10,14 +10,14 @@ A production-ready, fully customizable Gantt chart widget for Flutter applicatio
 
 ## Features
 
-- 💓 Scrollable timeline view
-- ↔  Draggable
-- 🎈 Complete visual customization
-- 🛳  Hierarchical activities with parent/child relationships
-- 🙳  Activity custom builder
-- 👅 Built-in date utilities and calculations
+- 📜 Scrollable timeline view
+- ↔️ Draggable activities
+- 🎨 Complete visual customization
+- 🌳 Hierarchical activities with parent/child relationships
+- 🧩 Activity custom builder
+- 📅 Built-in date utilities and calculations
 - 🚀 Optimized for performance
-- 😱 Responsive across all platforms
+- 📱 Responsive across all platforms
 
 ---
 
@@ -185,7 +185,7 @@ We welcome contributions!
 
 ## License
 
-MIT – See [LICENSE](LICENSE) for details.
+BSD 3-Clause – See [LICENSE](LICENSE) for details.
 
 ## Roadmap
 
