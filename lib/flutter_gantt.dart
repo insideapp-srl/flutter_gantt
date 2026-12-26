@@ -1,6 +1,7 @@
 export 'src/classes/activities_list_width.dart';
 export 'src/classes/activity.dart';
 export 'src/classes/date_holiday.dart';
+export 'src/classes/horizontal_scrollbar.dart';
 export 'src/classes/theme.dart';
 export 'src/widgets/cell.dart';
 export 'src/widgets/controller.dart';
