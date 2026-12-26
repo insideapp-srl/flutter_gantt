@@ -1,10 +1,12 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/gestures.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../flutter_gantt.dart';
 import '../utils/datetime.dart';
+import 'controller_extension.dart';
 
 /// Callback type for activity dates changes.
 typedef GanttActivityOnChangedEvent = void Function(
@@ -22,8 +24,10 @@ class GanttController extends ChangeNotifier {
   List<GanttActivity> _activities = [];
   List<GantDateHoliday> _holidays = [];
   int? _daysViews;
+  DateTime? _minDate;
+  DateTime? _maxDate;
   final List<GanttActivityOnChangedEvent> _onActivityChangedListeners = [];
-  double gridWidth = 0;
+  double _gridWidth = 0;
   List<DateTime> _highlightedDates = [];
   bool _enableDraggable = true;
   bool _allowParentIndependentDateMovement = false;
@@ -61,16 +65,90 @@ class GanttController extends ChangeNotifier {
     }
   }
 
+  /// The width of the grid area, in logical pixels, set by the [Gantt]
+  /// layout.
+  ///
+  /// Changing it changes the number of visible days, so the start date is
+  /// re-clamped to [minDate]/[maxDate] without notifying the listeners: it is
+  /// set during layout.
+  double get gridWidth => _gridWidth;
+
+  set gridWidth(double value) {
+    _gridWidth = value;
+    _startDate = _clampStartDate(_startDate);
+  }
+
   /// The current start date of the visible range.
   DateTime get startDate => _startDate;
 
   /// Sets the start date and notifies listeners if changed.
+  ///
+  /// The value is clamped so that the visible range stays within [minDate]
+  /// and [maxDate], when set.
   set startDate(DateTime value) {
-    value = value.toDate;
+    value = _clampStartDate(value.toDate);
     if (value != _startDate) {
       _startDate = value;
       notifyListeners();
     }
+  }
+
+  /// The earliest date the chart can show, or `null` for no lower bound.
+  DateTime? get minDate => _minDate;
+
+  /// Sets the lower bound, see [setDateBounds].
+  set minDate(DateTime? value) =>
+      setDateBounds(minDate: value, maxDate: _maxDate);
+
+  /// The latest date the chart can show, or `null` for no upper bound.
+  DateTime? get maxDate => _maxDate;
+
+  /// Sets the upper bound, see [setDateBounds].
+  set maxDate(DateTime? value) =>
+      setDateBounds(minDate: _minDate, maxDate: value);
+
+  /// Sets both bounds of the navigable date range at once.
+  ///
+  /// Every change of the visible range (dragging, [next], [prev], the
+  /// scrollbar, the mouse wheel or setting [startDate]) keeps the visible
+  /// days within [minDate] and [maxDate]. When the bounded range is shorter
+  /// than the visible window, the chart starts at [minDate]. A `null` bound
+  /// leaves that side unbounded.
+  ///
+  /// The current start date is re-clamped; listeners are notified if anything
+  /// changed and [notify] is `true`. No data is fetched: call [fetch] if the
+  /// start date moved.
+  void setDateBounds({
+    DateTime? minDate,
+    DateTime? maxDate,
+    bool notify = true,
+  }) {
+    final min = minDate?.toDate;
+    final max = maxDate?.toDate;
+    assert(
+      min == null || max == null || !max.isBefore(min),
+      'maxDate must not be before minDate',
+    );
+    if (min == _minDate && max == _maxDate) return;
+    _minDate = min;
+    _maxDate = max;
+    _startDate = _clampStartDate(_startDate);
+    if (notify) {
+      notifyListeners();
+    }
+  }
+
+  /// Clamps a start date so that the visible days stay within the bounds.
+  DateTime _clampStartDate(DateTime value) {
+    final visibleDays = math.max(internalDaysViews, 1);
+    final max = _maxDate;
+    if (max != null) {
+      final latest = max.subtractDays(visibleDays - 1);
+      if (value.isAfter(latest)) value = latest;
+    }
+    final min = _minDate;
+    if (min != null && value.isBefore(min)) value = min;
+    return value;
   }
 
   /// The list of activities in the Gantt chart.
@@ -148,6 +226,7 @@ class GanttController extends ChangeNotifier {
   set daysViews(int? value) {
     if (value != _daysViews) {
       _daysViews = value;
+      _startDate = _clampStartDate(_startDate);
       notifyListeners();
     }
   }
@@ -262,15 +341,26 @@ class GanttController extends ChangeNotifier {
   /// Creates a [GanttController] with optional start date.
   ///
   /// If no [startDate] is provided, defaults to 30 days before today.
+  /// [minDate] and [maxDate] bound the navigable range, see [setDateBounds].
   GanttController({
     DateTime? startDate,
     this._daysViews,
     this._dragStartDelay = kLongPressTimeout,
     GanttTheme? theme,
-  }) : _startDate =
+    DateTime? minDate,
+    DateTime? maxDate,
+  }) : assert(
+         minDate == null || maxDate == null || !maxDate.isBefore(minDate),
+         'maxDate must not be before minDate',
+       ),
+       _startDate =
            (startDate?.toDate ??
            DateTime.now().toDate.subtract(Duration(days: 30))),
-       _theme = theme ?? GanttTheme();
+       _minDate = minDate?.toDate,
+       _maxDate = maxDate?.toDate,
+       _theme = theme ?? GanttTheme() {
+    _startDate = _clampStartDate(_startDate);
+  }
 
   /// Adds a listener for activity dates changes.
   void addOnActivityChangedListener(GanttActivityOnChangedEvent listener) {

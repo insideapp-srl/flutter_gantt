@@ -1,3 +1,13 @@
+## [1.6.0] - 2026-12-26
+
+@rickypid
+
+- Add `Gantt.horizontalScrollbar` with the new `GanttHorizontalScrollbar` class: an optional horizontal scrollbar under the timeline, mainly for Web and Desktop (#41). The activities list column stays fixed. The scrollbar moves the visible range one whole day at a time and fetches new data once, when the gesture ends. With both `minDate` and `maxDate` it spans that range (and is hidden when the range fits in the visible window); otherwise each unbounded side extends `bufferViews` visible windows (default 3) and the range is recentred when a scroll ends, so it can scroll indefinitely.
+- Add `minDate`/`maxDate` to `Gantt` and `GanttController` (with `GanttController.setDateBounds`): every way of moving the visible range (dragging, the scrollbar, the mouse wheel, `next`/`prev`, setting `startDate`) keeps the visible days within the bounds. When the bounded range is shorter than the visible window, the chart starts at `minDate`. Both default to `null` (unbounded).
+- The horizontal mouse wheel, shift + vertical wheel and horizontal trackpad scrolling now move the timeline by whole days (inverted in RTL), with a single fetch shortly after the last event; the vertical wheel keeps scrolling the rows.
+- `GanttController.gridWidth` is now a getter/setter: setting it re-clamps the start date to the bounds.
+- The example enables the horizontal scrollbar and depends on `material_ui` `^1.14.0`.
+
 ## [1.5.1] - 2026-11-29
 
 @rickypid

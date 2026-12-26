@@ -82,6 +82,8 @@ The main chart container with these key properties:
 | `activitiesListHeader`      | Widget?                  | Widget shown in the empty area above the activities list |
 | `activitiesListWidth`       | GanttActivitiesListWidth? | Resizable activities list width, with min/max bounds    |
 | `collapseActionsBelowWidth` | double?                  | List width below which row actions go in a "more" menu   |
+| `horizontalScrollbar`       | GanttHorizontalScrollbar? | Horizontal scrollbar under the timeline                 |
+| `minDate` / `maxDate`       | DateTime?                | Bounds of the navigable date range                       |
 
 #### `GanttActivity`
 
@@ -168,6 +170,24 @@ Gantt(
 ```
 
 When `activitiesListWidth` is `null`, the column is not resizable and its width is driven by `activitiesListFlex` and `gridAreaFlex`.
+
+#### Horizontal Scrollbar and Date Bounds
+
+Pass a `GanttHorizontalScrollbar` to show a scrollbar under the timeline, handy on Web and Desktop. It moves the visible range by whole days and fetches new data when the gesture ends; the activities list column stays fixed. The horizontal mouse wheel, shift + wheel and the trackpad scroll the timeline with or without the scrollbar.
+
+```dart
+Gantt(
+  horizontalScrollbar: const GanttHorizontalScrollbar(
+    bufferViews: 3, // visible windows added on each unbounded side
+  ),
+  // Optional: bound every way of moving the visible range.
+  minDate: DateTime(2026, 1, 1),
+  maxDate: DateTime(2026, 12, 31),
+  ...
+)
+```
+
+With both `minDate` and `maxDate` the scrollbar spans that range. Without them it scrolls indefinitely: the range extends `bufferViews` visible windows beyond the current one and is recentred when a scroll ends. The bounds can also be set on the controller with `GanttController.setDateBounds`.
 
 ---
 

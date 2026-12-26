@@ -291,6 +291,10 @@ class _MyHomePageState extends State<MyHomePage> {
             // Optional: below this list width, rows with more actions
             // show them in a single "more" menu
             collapseActionsBelowWidth: 260,
+            // Optional: horizontal scrollbar under the timeline. Without
+            // minDate/maxDate it scrolls indefinitely; set them to bound
+            // every way of moving the visible range.
+            horizontalScrollbar: const GanttHorizontalScrollbar(),
             holidaysAsync: (startDate, endDate, holidays) async {
               final currentYear = DateTime.now().year;
               return <GantDateHoliday>[

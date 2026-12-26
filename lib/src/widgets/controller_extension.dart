@@ -75,6 +75,18 @@ extension GanttCtrlInternal on GanttController {
     return (gridWidth / theme.dayMinWidth).floor();
   }
 
+  /// Sets [gridWidth] while laying out the grid area.
+  ///
+  /// A different width changes the visible days, which may re-clamp the start
+  /// date to the bounds: the data of the new range is fetched after the frame.
+  void layoutGridWidth(double width) {
+    final before = startDate;
+    gridWidth = width;
+    if (startDate != before) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => fetch());
+    }
+  }
+
   /// The calculated width of each day column based on current grid width.
   double get dayColumnWidth => gridWidth / internalDaysViews;
 
